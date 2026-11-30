@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>V132_NEW本製作</title>
+  <title>V133_NEW本製作</title>
   <style>
     :root{
       --bg:#dfe8f7; --card:#ffffff; --line:#b9c9e3; --text:#172033; --muted:#55627a;
@@ -50,6 +50,7 @@
     .field-input:focus,.field-select:focus{outline:none; border-color:#93c5fd; box-shadow:0 0 0 3px rgba(59,130,246,.12)}
     .field-input:disabled,.field-select:disabled{background:#f1f5f9; color:#94a3b8; cursor:not-allowed}
     .entrust-duration-wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.entrust-duration-wrap .field-input{flex:1;min-width:180px}.entrust-duration-text{color:#dc2626;font-weight:1000;font-size:16px;white-space:nowrap}
+    .group-note-input{flex:1;min-width:260px;height:36px;background:#fff;border:1.5px solid #b9c9e3;border-radius:12px;padding:7px 11px;color:#172033;font:inherit}.group-note-input:focus{outline:none;border-color:#60a5fa;box-shadow:0 0 0 3px rgba(59,130,246,.12)}
     button:disabled{opacity:.55; cursor:not-allowed; transform:none !important}
     .summary-list-select{min-height:190px; padding:6px 8px; overflow-y:auto}
     .summary-list-select option{padding:8px 10px; border-radius:8px}
@@ -520,7 +521,7 @@
   <div class="wrap">
     <section class="card header">
       <div class="title-row" style="justify-content:space-between;">
-        <div style="font-size:26px; font-weight:900; line-height:1.2;">V132 NEW本製作</div>
+        <div style="font-size:26px; font-weight:900; line-height:1.2;">V133 NEW本製作</div>
         <div class="toolbar" style="justify-content:flex-end; gap:12px;">
           <button class="primary" id="newCaseBtn">＋ 新增物件</button>
           <button class="back-cover-home-btn" id="openBackCoverBtn">印封背</button>
@@ -540,7 +541,7 @@
     <details class="card assist-panel">
       <summary>雲端同步設定（設定隱藏）</summary>
       <div class="assist-body">
-        <div class="tiny" style="margin-bottom:10px;">V132：委託開始後方以紅字顯示委託期間共幾年幾個月。</div>
+        <div class="tiny" style="margin-bottom:10px;">V133：物件照片標題列新增可保存的備註欄。</div>
         <div class="sync-grid">
           <input id="syncUrlInput" class="field-input" type="text" placeholder="Supabase Project URL">
           <input id="syncKeyInput" class="field-input" type="text" placeholder="Publishable / anon key">
@@ -954,7 +955,7 @@
   </div>
 
   <script>
-    const APP_VERSION = 'V132';
+    const APP_VERSION = 'V133';
     const STORAGE_KEY = 'newbook_v14_sync_cache';
     const SYNC_CONFIG_KEY = 'newbook_v14_sync_config';
     const SYNC_APP_ID = 'newbook_v14'; // 保留原雲端資料表識別，避免換版後讀不到舊資料
@@ -2149,6 +2150,8 @@
     function ensureCaseShape(c){
       if(!c.items) c.items = {};
       if(!c.groupOptions || typeof c.groupOptions !== 'object') c.groupOptions = {};
+      if(!c.groupNotes || typeof c.groupNotes !== 'object') c.groupNotes = {};
+      if(typeof c.groupNotes['物件照片'] !== 'string') c.groupNotes['物件照片'] = '';
       if(typeof c.groupOptions.noPhotos !== 'boolean') c.groupOptions.noPhotos = false;
       if(typeof c.groupOptions.noFloorplan !== 'boolean') c.groupOptions.noFloorplan = false;
       if(typeof c.groupOptions.oldFloorplan !== 'boolean') c.groupOptions.oldFloorplan = false;
@@ -4655,7 +4658,8 @@
         if(group === '格局圖') lockButtons.push(`<button type="button" class="group-lock-toggle ${isOldFloorplanCase(c) ? 'active' : ''}" data-group-lock="oldFloorplan" aria-pressed="${isOldFloorplanCase(c) ? 'true' : 'false'}">舊有</button>`);
         const soldKey = entrySoldGroupKey(group);
         if(soldKey) lockButtons.push(`<button type="button" class="group-lock-toggle ${isEntrySoldGroup(c, group) ? 'active' : ''}" data-group-lock="${soldKey}" aria-pressed="${isEntrySoldGroup(c, group) ? 'true' : 'false'}">進案售出</button>`);
-        g.innerHTML = `<td colspan="5"><div class="group-row-content"><span>${escapeHtml(group)}</span>${lockButtons.join('')}</div></td>`;
+        const groupNote = group === '物件照片' ? `<input type="text" class="group-note-input" data-group-note="物件照片" value="${escapeAttr(c.groupNotes?.['物件照片'] || '')}" placeholder="輸入物件照片備註">` : '';
+        g.innerHTML = `<td colspan="5"><div class="group-row-content"><span>${escapeHtml(group)}</span>${lockButtons.join('')}${groupNote}</div></td>`;
         tbody.appendChild(g);
         lastGroup = group;
       };
@@ -4795,6 +4799,16 @@
     function bindModalEvents(c){
       const tbody = document.getElementById('modalActionsBody');
       const getDef = key => getCaseFieldDef(c,key);
+
+      tbody.querySelectorAll('.group-note-input').forEach(input => {
+        input.addEventListener('input', e => {
+          if(!c.groupNotes || typeof c.groupNotes !== 'object') c.groupNotes = {};
+          c.groupNotes[e.target.dataset.groupNote] = e.target.value;
+          c.updatedAt = new Date().toISOString();
+          scheduleAutoSave();
+        });
+        input.addEventListener('blur', () => autoSaveNow());
+      });
 
       tbody.querySelectorAll('.group-lock-toggle').forEach(btn => {
         btn.onclick = () => {
