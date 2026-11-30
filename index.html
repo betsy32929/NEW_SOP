@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>V135_NEW本製作</title>
+  <title>V136_NEW本製作</title>
   <style>
     :root{
       --bg:#dfe8f7; --card:#ffffff; --line:#b9c9e3; --text:#172033; --muted:#55627a;
@@ -521,7 +521,7 @@
   <div class="wrap">
     <section class="card header">
       <div class="title-row" style="justify-content:space-between;">
-        <div style="font-size:26px; font-weight:900; line-height:1.2;">V135 NEW本製作</div>
+        <div style="font-size:26px; font-weight:900; line-height:1.2;">V136 NEW本製作</div>
         <div class="toolbar" style="justify-content:flex-end; gap:12px;">
           <button class="primary" id="newCaseBtn">＋ 新增物件</button>
           <button class="back-cover-home-btn" id="openBackCoverBtn">印封背</button>
@@ -541,7 +541,7 @@
     <details class="card assist-panel">
       <summary>雲端同步設定（設定隱藏）</summary>
       <div class="assist-body">
-        <div class="tiny" style="margin-bottom:10px;">V135：縮短物件照片備註框並固定顯示標題。</div>
+        <div class="tiny" style="margin-bottom:10px;">V136：委託期間改在委託結束後方，僅顯示幾年幾個月。</div>
         <div class="sync-grid">
           <input id="syncUrlInput" class="field-input" type="text" placeholder="Supabase Project URL">
           <input id="syncKeyInput" class="field-input" type="text" placeholder="Publishable / anon key">
@@ -955,7 +955,7 @@
   </div>
 
   <script>
-    const APP_VERSION = 'V135';
+    const APP_VERSION = 'V136';
     const STORAGE_KEY = 'newbook_v14_sync_cache';
     const SYNC_CONFIG_KEY = 'newbook_v14_sync_config';
     const SYNC_APP_ID = 'newbook_v14'; // 保留原雲端資料表識別，避免換版後讀不到舊資料
@@ -4470,7 +4470,7 @@
       const totalMonths = Math.max(0,(endDate.getFullYear()-startDate.getFullYear())*12 + endDate.getMonth()-startDate.getMonth());
       const years = Math.floor(totalMonths/12);
       const months = totalMonths%12;
-      return `委託期間共${years}年${months}個月`;
+      return `${years}年${months}個月`;
     }
 
     function updateEntrustDurationDisplay(c){
@@ -4486,7 +4486,7 @@
           return `<input class="field-input modal-value-input" data-key="${def.key}" type="text" value="${escapeAttr(item.value || '')}" placeholder="${escapeAttr(ph)}" data-date-auto="1">`;
         }
         const input = `<input class="field-input modal-value-input" data-key="${def.key}" type="text" value="${escapeAttr(item.value || '')}" placeholder="${escapeAttr(ph)}" ${isDate ? 'data-date-auto="1"' : ''}>`;
-        if(def.key === 'entrustStart') return `<div class="entrust-duration-wrap">${input}<span id="entrustDurationText" class="entrust-duration-text">${escapeHtml(getEntrustDurationText(c))}</span></div>`;
+        if(def.key === 'entrustEnd') return `<div class="entrust-duration-wrap">${input}<span id="entrustDurationText" class="entrust-duration-text">${escapeHtml(getEntrustDurationText(c))}</span></div>`;
         return input;
       }
       if(def.type === 'textOption' || def.type === 'textAssistant' || def.type === 'textRequiredOption') {
