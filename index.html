@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>V134_NEW本製作</title>
+  <title>V135_NEW本製作</title>
   <style>
     :root{
       --bg:#dfe8f7; --card:#ffffff; --line:#b9c9e3; --text:#172033; --muted:#55627a;
@@ -50,7 +50,7 @@
     .field-input:focus,.field-select:focus{outline:none; border-color:#93c5fd; box-shadow:0 0 0 3px rgba(59,130,246,.12)}
     .field-input:disabled,.field-select:disabled{background:#f1f5f9; color:#94a3b8; cursor:not-allowed}
     .entrust-duration-wrap{display:flex;align-items:center;gap:10px;flex-wrap:nowrap;width:100%}.entrust-duration-wrap .field-input{flex:1 1 auto;min-width:0;width:auto}.entrust-duration-text{flex:0 0 auto;color:#dc2626;font-weight:1000;font-size:16px;white-space:nowrap}
-    .group-note-input{flex:1;min-width:260px;height:36px;background:#fff;border:1.5px solid #b9c9e3;border-radius:12px;padding:7px 11px;color:#172033;font:inherit}.group-note-input:focus{outline:none;border-color:#60a5fa;box-shadow:0 0 0 3px rgba(59,130,246,.12)}
+    .group-row-content>span:first-child{flex:0 0 auto;white-space:nowrap}.group-note-input{flex:0 1 480px;width:min(480px,45vw);min-width:220px;height:36px;background:#fff;border:1.5px solid #b9c9e3;border-radius:12px;padding:7px 11px;color:#172033;font:inherit}.group-note-input:focus{outline:none;border-color:#60a5fa;box-shadow:0 0 0 3px rgba(59,130,246,.12)}
     button:disabled{opacity:.55; cursor:not-allowed; transform:none !important}
     .summary-list-select{min-height:190px; padding:6px 8px; overflow-y:auto}
     .summary-list-select option{padding:8px 10px; border-radius:8px}
@@ -521,7 +521,7 @@
   <div class="wrap">
     <section class="card header">
       <div class="title-row" style="justify-content:space-between;">
-        <div style="font-size:26px; font-weight:900; line-height:1.2;">V134 NEW本製作</div>
+        <div style="font-size:26px; font-weight:900; line-height:1.2;">V135 NEW本製作</div>
         <div class="toolbar" style="justify-content:flex-end; gap:12px;">
           <button class="primary" id="newCaseBtn">＋ 新增物件</button>
           <button class="back-cover-home-btn" id="openBackCoverBtn">印封背</button>
@@ -541,7 +541,7 @@
     <details class="card assist-panel">
       <summary>雲端同步設定（設定隱藏）</summary>
       <div class="assist-body">
-        <div class="tiny" style="margin-bottom:10px;">V134：物件照片新增備註欄，委託期間紅字固定在日期同一行。</div>
+        <div class="tiny" style="margin-bottom:10px;">V135：縮短物件照片備註框並固定顯示標題。</div>
         <div class="sync-grid">
           <input id="syncUrlInput" class="field-input" type="text" placeholder="Supabase Project URL">
           <input id="syncKeyInput" class="field-input" type="text" placeholder="Publishable / anon key">
@@ -955,7 +955,7 @@
   </div>
 
   <script>
-    const APP_VERSION = 'V134';
+    const APP_VERSION = 'V135';
     const STORAGE_KEY = 'newbook_v14_sync_cache';
     const SYNC_CONFIG_KEY = 'newbook_v14_sync_config';
     const SYNC_APP_ID = 'newbook_v14'; // 保留原雲端資料表識別，避免換版後讀不到舊資料
