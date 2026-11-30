@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>V129_NEW本製作</title>
+  <title>V130_NEW本製作</title>
   <style>
     :root{
       --bg:#dfe8f7; --card:#ffffff; --line:#b9c9e3; --text:#172033; --muted:#55627a;
@@ -519,7 +519,7 @@
   <div class="wrap">
     <section class="card header">
       <div class="title-row" style="justify-content:space-between;">
-        <div style="font-size:26px; font-weight:900; line-height:1.2;">V129 NEW本製作</div>
+        <div style="font-size:26px; font-weight:900; line-height:1.2;">V130 NEW本製作</div>
         <div class="toolbar" style="justify-content:flex-end; gap:12px;">
           <button class="primary" id="newCaseBtn">＋ 新增物件</button>
           <button class="back-cover-home-btn" id="openBackCoverBtn">印封背</button>
@@ -539,7 +539,7 @@
     <details class="card assist-panel">
       <summary>雲端同步設定（設定隱藏）</summary>
       <div class="assist-body">
-        <div class="tiny" style="margin-bottom:10px;">V129：印封背改為預設勾選的案件列表，可選擇後複製或完成。</div>
+        <div class="tiny" style="margin-bottom:10px;">V130：更新115年12月開發月獎勵規則、團看、案件狀態、成交加碼與同批判斷。</div>
         <div class="sync-grid">
           <input id="syncUrlInput" class="field-input" type="text" placeholder="Supabase Project URL">
           <input id="syncKeyInput" class="field-input" type="text" placeholder="Publishable / anon key">
@@ -840,7 +840,7 @@
       <div class="modal-body reward-rows">
         <div class="reward-summary-grid compact">
           <div class="reward-metric"><div class="k">統計期間</div><div class="v" id="rewardPeriodText">—</div></div>
-          <div class="reward-metric"><div class="k">總分</div><div class="v" id="rewardTotalPointsText">0</div></div>
+          <div class="reward-metric"><div class="k">總件數</div><div class="v" id="rewardTotalPointsText">0</div></div>
         </div>
         <details class="setting-card reward-hidden-panel" id="rewardInternalPanel">
           <summary>內部排行榜設定</summary>
@@ -848,32 +848,21 @@
             <div>
               <div class="section-title" style="margin-bottom:10px;">
                 <span>統計設定</span>
-                <span class="tiny">可自行改期間、排名門檻、每人參加費與公司加碼</span>
+                <span class="tiny">本次固定計算115/12/1～115/12/31進案物件</span>
               </div>
               <div class="reward-setting-grid">
-                <label><div class="tiny" style="margin-bottom:6px; font-weight:800;">統計開始</div><input id="rewardStartDateInput" class="field-input" type="text" placeholder="例如：115/3/1"></label>
-                <label><div class="tiny" style="margin-bottom:6px; font-weight:800;">統計結束</div><input id="rewardEndDateInput" class="field-input" type="text" placeholder="例如：115/6/30"></label>
-                <label><div class="tiny" style="margin-bottom:6px; font-weight:800;">每人參加費</div><input id="rewardParticipationFeeInput" class="field-input" type="number" min="0" step="1" placeholder="500"></label>
-                <label><div class="tiny" style="margin-bottom:6px; font-weight:800;">公司加碼</div><input id="rewardCompanyBonusInput" class="field-input" type="number" min="0" step="1" placeholder="5000"></label>
-                <label><div class="tiny" style="margin-bottom:6px; font-weight:800;">可排名門檻</div><input id="rewardThresholdInput" class="field-input" type="number" min="0" step="0.5" placeholder="6"></label>
-                <label><div class="tiny" style="margin-bottom:6px; font-weight:800;">6分達標獎金</div><input id="rewardThresholdBonusInput" class="field-input" type="number" min="0" step="1" placeholder="1000"></label>
-                <label><div class="tiny" style="margin-bottom:6px; font-weight:800;">第1名獎金</div><input id="rewardPrize1Input" class="field-input" type="number" min="0" step="1" placeholder="3000"></label>
-                <label><div class="tiny" style="margin-bottom:6px; font-weight:800;">第2名獎金</div><input id="rewardPrize2Input" class="field-input" type="number" min="0" step="1" placeholder="2000"></label>
-                <label><div class="tiny" style="margin-bottom:6px; font-weight:800;">第3名獎金</div><input id="rewardPrize3Input" class="field-input" type="number" min="0" step="1" placeholder="1500"></label>
+                <label><div class="tiny" style="margin-bottom:6px; font-weight:800;">統計開始</div><input id="rewardStartDateInput" class="field-input" type="text" value="115/12/1" readonly></label>
+                <label><div class="tiny" style="margin-bottom:6px; font-weight:800;">統計結束</div><input id="rewardEndDateInput" class="field-input" type="text" value="115/12/31" readonly></label>
               </div>
               <ul class="reward-rule-list">
-                <li>一般約 1 件 = 1 分；專約 1 件 = 2.5 分。</li>
-                <li>若 2 位以上開發業務，分數平均分配。</li>
-                <li>需同時符合：有進案日期、委託期間至少 3 個月、物件本位置「架上」有日期。</li>
-                <li>一般約：底價需滿 300 萬，且 % 數需滿 3%。</li>
-                <li>專約：底價未滿 300 萬或 % 數未滿 3%，改以半件計算（1.25 分，不重複再對半）。</li>
-                <li>外縣市不列入計分；案名直接寫區域視為台南市，若為外縣市案名會寫出縣市。</li>
-                <li>物件須配合團看才可記分；進案即售出不列入計算。</li>
-                <li>基本獎金：個人分數 × 200 元。</li>
-                <li>6分達標獎金：分數達可排名門檻，發給設定金額。</li>
-                <li>名次獎金：第一名、第二名、第三名可自行設定。</li>
-                <li>加碼獎金：依參加費用人數與公司加碼計算後，再按個人分數比例分配。</li>
-                <li>總獎金 = 基本獎金 + 達標獎金 + 名次獎金 + 加碼獎金。</li>
+                <li>只計算 115/12/1～115/12/31 進案，委託期間須滿3個月。</li>
+                <li>底價400萬以下算0.5件，超過400萬算1件；底價無數字時改用開價判斷。</li>
+                <li>一般約服務費低於2%不計；專約2%以上未滿3%算0.5件，低於2%不計。</li>
+                <li>缺授權書、照片或格局圖不計；無照片、無提供格局圖也視為缺資料。</li>
+                <li>租件 EC／EB、預售屋 RG／RA 不計；同批物件只計最早進案的一件。</li>
+                <li>銷售中、售出下架、下架須完成團看；已成交不受團看限制。</li>
+                <li>月獎金：2件500元、3件1000元、4～5.5件2000元、6件以上4000元。</li>
+                <li>成交加碼：每件自進案日起3個月內成交，總佣20萬以下3000元、超過20萬5000元。</li>
               </ul>
             </div>
             <div class="reward-roster-editor">
@@ -889,7 +878,7 @@
               <div id="rewardRosterList" class="reward-roster-list"></div>
               <div class="tiny">刪除只會從獎勵排行榜名單移除，不會刪除 NEW本案件資料；刪除後不會再被案件開發業務自動補回。</div>
             </div>
-            <div class="reward-roster-editor">
+            <div class="reward-roster-editor" style="display:none !important;">
               <div class="section-title" style="margin:0; font-size:16px;">
                 <span>有參加500元費用的人員</span>
                 <span id="rewardContributionCount" class="reward-roster-count">0人</span>
@@ -906,7 +895,7 @@
               <div class="section-title" style="margin-bottom:10px;"><span>內部排行榜</span><span class="tiny">內部用，公開版不會顯示獎金</span></div>
               <div class="reward-table-wrap">
                 <table>
-                  <thead><tr><th style="width:82px;">排名</th><th style="width:180px;">業務</th><th style="width:90px;">分數</th><th style="width:120px;">基本獎金</th><th style="width:120px;">達標獎金</th><th style="width:120px;">名次獎金</th><th style="width:140px;">加碼獎金</th><th style="width:130px;">總獎金</th><th style="width:120px;">是否達門檻</th></tr></thead>
+                  <thead><tr><th>排名</th><th>開發人員</th><th>件數</th><th>月獎金</th><th>成交加碼</th><th>總獎金</th><th>狀態</th></tr></thead>
                   <tbody id="rewardRankingTableBody"></tbody>
                 </table>
               </div>
@@ -921,7 +910,7 @@
           </div>
           <div class="reward-table-wrap table-wide">
             <table>
-              <thead><tr><th style="width:20%;">案名</th><th style="width:14%;">開發</th><th style="width:10%;">進案日期</th><th style="width:8%;">契種</th><th style="width:10%;">架上日期</th><th style="width:8%;">分數</th><th style="width:12%;">分配</th><th style="width:18%;">說明</th></tr></thead>
+              <thead><tr><th>案名／開發</th><th>進案／契種</th><th>團看</th><th>案件狀態</th><th>同批判斷</th><th>件數</th><th>說明</th><th>不列入</th></tr></thead>
               <tbody id="rewardCaseTableBody"></tbody>
             </table>
           </div>
@@ -964,7 +953,7 @@
   </div>
 
   <script>
-    const APP_VERSION = 'V129';
+    const APP_VERSION = 'V130';
     const STORAGE_KEY = 'newbook_v14_sync_cache';
     const SYNC_CONFIG_KEY = 'newbook_v14_sync_config';
     const SYNC_APP_ID = 'newbook_v14'; // 保留原雲端資料表識別，避免換版後讀不到舊資料
@@ -1088,8 +1077,8 @@
 
 
     function buildDefaultRewardConfig(){
-      const startDate = '115/3/1';
-      const endDate = '115/6/30';
+      const startDate = '115/12/1';
+      const endDate = '115/12/31';
       return {
         startDate,
         endDate,
@@ -1116,6 +1105,12 @@
         const current = state.rewardConfig[key];
         if(current === undefined || current === null || current === '') state.rewardConfig[key] = defaults[key];
       });
+      if(!state.rewardConfig.rulesV130){
+        state.rewardConfig.startDate = '115/12/1';
+        state.rewardConfig.endDate = '115/12/31';
+        state.rewardConfig.rankingThreshold = 0;
+        state.rewardConfig.rulesV130 = true;
+      }
     }
 
     const TEAM_COLORS = { A:{ color:'#ef5b2a', soft:'#fff1eb' }, B:{ color:'#3b68e8', soft:'#eef2ff' }, C:{ color:'#35a853', soft:'#edf9f0' }, D:{ color:'#8b5cf6', soft:'#f5f3ff' } };
@@ -2152,6 +2147,9 @@
       if(typeof c.groupOptions.entrySoldFloorplan !== 'boolean') c.groupOptions.entrySoldFloorplan = false;
       if(typeof c.groupOptions.entrySoldTranscript !== 'boolean') c.groupOptions.entrySoldTranscript = false;
       if(typeof c.groupOptions.entrySoldHousing !== 'boolean') c.groupOptions.entrySoldHousing = false;
+      if(!c.rewardMeta || typeof c.rewardMeta !== 'object') c.rewardMeta = {};
+      const rewardDefaults = { groupViewingStatus:'', groupViewingDate:'', groupViewingReason:'', salesStatus:'銷售中', soldDate:'', totalCommission:'', batchDecision:'', manuallyExcluded:false };
+      Object.keys(rewardDefaults).forEach(key => { if(c.rewardMeta[key] === undefined || c.rewardMeta[key] === null) c.rewardMeta[key] = rewardDefaults[key]; });
       FIELD_DEFS.forEach(def => {
         if(!c.items[def.key]) c.items[def.key] = defaultItem(def);
         const item = c.items[def.key];
@@ -3099,55 +3097,107 @@
       return [...new Set(parts)];
     }
 
-    function getRewardCaseResult(c, cfg){
+    function rewardMoneyHasNumber(raw){ return /\d/.test(String(raw || '')); }
+    function getRewardDeadline(entryDate){
+      const start = rocPartsToDate(parseRocDateParts(entryDate));
+      if(!start) return null;
+      if(start.getDate() === 1) return new Date(start.getFullYear(), start.getMonth() + 3, 0, 12, 0, 0, 0);
+      const targetLastDay = new Date(start.getFullYear(), start.getMonth() + 4, 0).getDate();
+      return new Date(start.getFullYear(), start.getMonth() + 3, Math.min(start.getDate(), targetLastDay), 12, 0, 0, 0);
+    }
+    function rewardDateWithinEntryWindow(raw, entryRaw, deadline){
+      const date = rocPartsToDate(parseRocDateParts(raw));
+      const entry = rocPartsToDate(parseRocDateParts(entryRaw));
+      return !!(date && entry && deadline && date >= entry && date <= deadline);
+    }
+    function getRewardTierAmount(score){
+      const n = Number(score || 0);
+      if(n >= 6) return 4000;
+      if(n >= 4) return 2000;
+      if(n >= 3) return 1000;
+      if(n >= 2) return 500;
+      return 0;
+    }
+    function getRewardMaterialProblems(c){
+      const issues = [];
+      const archive = c?.items?.companyArchive?.subitems || {};
+      const auth = String(archive['授權書'] || '').trim();
+      if(!['V','正本','影本'].includes(auth)) issues.push('缺授權書');
+      const uploadPhotoDef = getCaseFieldDefs(c).find(d => d.key === 'uploadPhotos');
+      if(c?.groupOptions?.noPhotos || (uploadPhotoDef && !isCompleted(uploadPhotoDef,c.items?.uploadPhotos,c))) issues.push('缺照片');
+      const uploadFloorDef = getCaseFieldDefs(c).find(d => d.key === 'uploadFloorplan');
+      if(c?.groupOptions?.noFloorplan || (!c?.groupOptions?.oldFloorplan && uploadFloorDef && !isCompleted(uploadFloorDef,c.items?.uploadFloorplan,c))) issues.push('缺格局圖');
+      return issues;
+    }
+    function getRewardAddressKey(c){
+      const parts = String(caseNameOf(c) || '').split('-').map(x => x.trim()).filter(Boolean);
+      const address = parts.length >= 3 ? parts[parts.length - 2] : '';
+      return address.replace(/\s+/g,'').replace(/\d+樓.*$/,'').replace(/之\d+.*$/,'').slice(0,12);
+    }
+    function getRewardBatchClusters(cases){
+      const clusters = [];
+      cases.forEach(c => {
+        const key = getRewardAddressKey(c), date = rocPartsToDate(parseRocDateParts(fieldText(c,'entryDate')));
+        if(!key || !date) return;
+        let cluster = clusters.find(group => group.key === key && group.rows.some(row => Math.abs(date-row.date) <= 7*86400000));
+        if(!cluster){ cluster={key,rows:[]}; clusters.push(cluster); }
+        cluster.rows.push({c,date});
+      });
+      return clusters.filter(group => group.rows.length > 1);
+    }
+    function getRewardCaseResult(c, cfg, batchInfo){
       const entryDate = normalizeRocDate(fieldText(c,'entryDate'));
       const developers = getRewardDeveloperList(fieldText(c,'developer'));
       const contractType = inferRewardContractType(c);
       const isSpecial = contractType === '專約';
-      const basePriceWan = parseRewardMoneyToWan(fieldText(c,'basePrice'));
+      const rawBasePrice = fieldText(c,'basePrice');
+      const rawListPrice = fieldText(c,'listPrice');
+      const priceSource = rewardMoneyHasNumber(rawBasePrice) ? '底價' : '開價';
+      const basePriceWan = parseRewardMoneyToWan(priceSource === '底價' ? rawBasePrice : rawListPrice);
       const percent = parseRewardPercent(fieldText(c,'percent'));
-      const shelfDate = normalizeRocDate(c?.items?.bookShelfLocation?.extra?.date || '');
+      const meta = c.rewardMeta || {};
+      const contractNo = String(fieldText(c,'mainContractNo') || '').trim().toUpperCase();
       const reasonList = [];
 
       if(!entryDate) reasonList.push('未填進案日期');
       if(entryDate && !isRocDateBetween(entryDate, cfg.startDate, cfg.endDate)) reasonList.push('不在統計期間');
-      if(isRewardExternalCountyCase(c)) reasonList.push('外縣市不列入計分');
-      if(isRewardInstantSoldCase(c)) reasonList.push('進案即售出不列入計算');
       if(!developers.length) reasonList.push('未填開發業務');
       if(!contractType) reasonList.push('未判斷契種');
       if(!getMinEntrustMonthsQualified(c, 3)) reasonList.push('委託未滿3個月');
-      if(!shelfDate) reasonList.push('架上未填日期');
-      if(basePriceWan <= 0) reasonList.push('未填底價');
+      if(/^(EC|EB|RG|RA)/.test(contractNo)) reasonList.push('租件或預售屋不計');
+      if(basePriceWan <= 0) reasonList.push('底價與開價皆無金額');
       if(percent <= 0) reasonList.push('未填%數');
+      if(percent > 0 && percent < 2) reasonList.push('服務費低於2%');
+      getRewardMaterialProblems(c).forEach(x => reasonList.push(x));
+      if(meta.manuallyExcluded) reasonList.push('手動刪除不列入');
 
-      let basePoints = 0;
-      let isHalf = false;
-      if(contractType){
-        basePoints = isSpecial ? 2.5 : 1;
-        if(!isSpecial){
-          if(basePriceWan > 0 && basePriceWan < 300) reasonList.push('一般約底價未滿300萬');
-          if(percent > 0 && percent < 3) reasonList.push('一般約%數未滿3%');
-        } else {
-          if((basePriceWan > 0 && basePriceWan < 300) || (percent > 0 && percent < 3)) {
-            isHalf = true;
-          }
-        }
-      }
+      const isSold = meta.salesStatus === '已成交';
+      if(!isSold && meta.groupViewingStatus !== '已完成') reasonList.push(meta.groupViewingStatus === '開發放棄安排團看' ? '開發放棄團看' : meta.groupViewingStatus === '其他' ? `團看其他：${meta.groupViewingReason || '未填原因'}` : '團看未完成');
+      if(meta.groupViewingStatus === '已完成' && !normalizeRocDate(meta.groupViewingDate || '')) reasonList.push('團看未填日期');
+      if(isSold && !normalizeRocDate(meta.soldDate || '')) reasonList.push('成交未填日期');
+      if(isSold && parseRewardMoneyToWan(meta.totalCommission) <= 0) reasonList.push('成交未填總佣');
+      if(batchInfo?.suspected && !meta.batchDecision) reasonList.push('無法計算，請查看是否同批');
+      if(batchInfo?.laterSameBatch) reasonList.push('同批物件，只計最早進案');
+
+      let caseCount = basePriceWan > 0 && basePriceWan <= 400 ? 0.5 : 1;
+      if(isSpecial && percent >= 2 && percent < 3) caseCount = 0.5;
 
       const eligible = !reasonList.length;
-      let totalPoints = eligible ? (isHalf ? 1.25 : basePoints) : 0;
+      let totalPoints = eligible ? caseCount : 0;
       const splitCount = Math.max(developers.length, 1);
       const sharePoint = totalPoints > 0 ? totalPoints / splitCount : 0;
       const allocations = developers.map(name => ({ name, score: sharePoint }));
       const scoreLabel = totalPoints > 0 ? formatRewardScore(totalPoints) : '-';
       const detailLabel = allocations.length
-        ? allocations.map(x => `${x.name} ${formatRewardScore(x.score)}分`).join('／')
+        ? allocations.map(x => `${x.name} ${formatRewardScore(x.score)}件`).join('／')
         : '—';
-      const note = eligible
-        ? (isHalf ? '專約條件未滿，以半件計算。' : '符合計分條件。')
-        : reasonList.join('、');
+      const deadline = getRewardDeadline(entryDate);
+      const commissionWan = parseRewardMoneyToWan(meta.totalCommission);
+      const dealBonus = isSold && eligible && rewardDateWithinEntryWindow(meta.soldDate, entryDate, deadline) ? (commissionWan <= 20 ? 3000 : 5000) : 0;
+      const note = eligible ? `${priceSource}${formatRewardScore(basePriceWan)}萬，符合計算。` : reasonList.join('、');
 
       return {
+        caseRef:c,
         id: c.id,
         caseName: caseNameOf(c),
         developerText: fieldText(c,'developer') || '—',
@@ -3155,9 +3205,11 @@
         contractType: contractType || '—',
         basePriceText: fieldText(c,'basePrice') || '—',
         percentText: fieldText(c,'percent') || '—',
-        shelfDate: shelfDate || '—',
+        salesStatus: meta.salesStatus || '銷售中',
+        dealBonus,
+        dealDeadline: deadline ? dateToRocText(deadline) : '',
         eligible,
-        isHalf,
+        isHalf: caseCount === 0.5,
         totalPoints,
         scoreLabel,
         note,
@@ -3169,7 +3221,14 @@
     function computeRewardStats(){
       ensureRewardConfig();
       const cfg = state.rewardConfig;
-      const caseResults = allCases().map(c => getRewardCaseResult(c, cfg));
+      const periodCases = allCases().filter(c => isRocDateBetween(fieldText(c,'entryDate'),cfg.startDate,cfg.endDate));
+      const batchMap = new Map();
+      getRewardBatchClusters(periodCases).forEach(group => {
+        const sorted = [...group.rows].sort((a,b)=>a.date-b.date);
+        const sameRows = sorted.filter(row => row.c.rewardMeta?.batchDecision === '同批');
+        sorted.forEach(row => batchMap.set(row.c.id,{suspected:true,laterSameBatch:sameRows.length>1 && sameRows[0].c.id !== row.c.id && row.c.rewardMeta?.batchDecision === '同批'}));
+      });
+      const caseResults = allCases().map(c => getRewardCaseResult(c, cfg, batchMap.get(c.id)));
       const rankPrizes = {
         1: Math.max(0, Number(cfg.prize1 || 0)),
         2: Math.max(0, Number(cfg.prize2 || 0)),
@@ -3200,10 +3259,10 @@
       const totalBonusPool = participationTotal + companyBonus;
       const rankings = [...personMap.values()].map(item => {
         const score = Math.round((Number(item.score) || 0) * 100) / 100;
-        const qualified = score >= Number(cfg.rankingThreshold || 0);
-        const baseReward = score * 200;
-        const achieveReward = qualified ? thresholdBonus : 0;
-        const bonusReward = totalPoints > 0 ? (score / totalPoints) * totalBonusPool : 0;
+        const qualified = score > 0;
+        const baseReward = getRewardTierAmount(score);
+        const achieveReward = 0;
+        const bonusReward = caseResults.reduce((sum,row) => row.dealBonus && row.allocations.some(x => canonicalDeveloperName(x.name) === canonicalDeveloperName(item.name)) ? sum + (row.dealBonus / Math.max(row.allocations.length,1)) : sum, 0);
         return {
           name: item.name,
           score,
@@ -3226,7 +3285,7 @@
         } else {
           row.rank = null;
         }
-        row.rankReward = row.qualified && row.rank && row.rank <= 3 ? (rankPrizes[row.rank] || 0) : 0;
+        row.rankReward = 0;
         row.totalReward = row.baseReward + row.achieveReward + row.rankReward + row.bonusReward;
       });
       const qualifiedRows = rankings.filter(x => x.qualified);
@@ -3412,20 +3471,20 @@
     function buildRewardPublicPosterMarkup(data){
       const rankListHtml = buildRewardRankList(
         data.publicRows || [],
-        `目前尚無符合${formatRewardScore(data.cfg?.rankingThreshold || 0)}分門檻的排名資料`
+        '目前尚無可列入計算的案件'
       );
 
       const scoreChartHtml = buildRewardGoldLocatorChart(
         data.scoreRows || [],
-        '目前尚無有分數人員資料',
+        '目前尚無有件數人員資料',
         { minValue: 10 }
       );
       const zeroZoneHtml = buildRewardZeroZone(data.zeroRows || []);
 
-      const totalText = data.totalPoints > 0 ? `總分:${escapeHtml(formatRewardScore(data.totalPoints))}分` : '總分:-分';
+      const totalText = data.totalPoints > 0 ? `總件數：${escapeHtml(formatRewardScore(data.totalPoints))}件` : '總件數：0件';
       return `
         <div class="reward-poster-head">
-          <div class="reward-poster-title">開發月獎勵排行榜</div>
+          <div class="reward-poster-title">開發月獎勵件數榜</div>
           <div class="reward-poster-sub">統計期間｜${escapeHtml(getRewardPeriodLabel(data.cfg))}</div>
         </div>
         <div class="reward-poster-card">
@@ -3446,39 +3505,51 @@
         <div class="reward-poster-card reward-rule-card">
           <div class="reward-poster-card-head"><h4>📣 公告辦法</h4></div>
           <div class="reward-rule-intro">
-            <div class="reward-rule-main">開發物件，必須符合以下條件…</div>
-            <div class="reward-rule-sub">進案收件日期以資料齊全為準，含進案表、契約、謄本。</div>
+            <div class="reward-rule-main">115/12/1～115/12/31 進案物件開發月獎勵</div>
+            <div class="reward-rule-sub">每件成交加碼期限，從該件進案日起算3個月：12/1進案至2/28（含），12/31進案至3/31（含）。</div>
           </div>
           <div class="reward-rule-grid">
             <div class="reward-rule-section include">
               <div class="reward-rule-section-title">✅ 列入計算</div>
               <ol class="reward-public-rules">
-                <li>開發進案：台南市為主、高雄到路竹。</li>
-                <li>物件2個禮拜內需配合公司團看。<span class="reward-rule-note">不方便多人團看，請自行安排小團看，並在照片上編輯：1.案名 2.地址 3.日期。</span></li>
-                <li>委託期限：3個月(含)起，才可列入計算。</li>
-                <li>一般約改專約可列入計算。</li>
-                <li>專簽物件服務費不足3%，以半件計算。</li>
-                <li>底價300萬(以下)以半件計算。</li>
-                <li>同批物件計1件、建商餘屋算1件。</li>
+                <li>委託期間須滿3個月。</li>
+                <li>底價400萬以下算0.5件，超過400萬算1件；底價沒有數字時以開價判斷。</li>
+                <li>一般約服務費2%以上正常計算。</li>
+                <li>專約服務費2%以上未滿3%算0.5件，3%以上正常計算。</li>
+                <li>已成交不受團看限制；其他案件須完成團看。</li>
+                <li>同批物件只計最早進案的一件。</li>
+                <li>成交總佣20萬以下加碼3000元，超過20萬加碼5000元。</li>
               </ol>
             </div>
             <div class="reward-rule-section exclude">
               <div class="reward-rule-section-title">🚫 不列入計算</div>
               <ol class="reward-public-rules">
-                <li>產權不清、授權不齊。</li>
-                <li>沒進案程序直接成交不列入計算。</li>
-                <li>缺資料不列入計算：缺授權書、沒契約、缺照片、缺格局圖。</li>
-                <li>原物件續約不論專約一般約，不列入計算。</li>
-                <li>出售持分物件，不列入計算。</li>
-                <li>服務費少於3%，不列入計算。</li>
-                <li>進案1個月內它店售出，不列入計算分數。</li>
-                <li>租件、預售屋不列入計算。</li>
+                <li>缺授權書、缺照片、缺格局圖不列入；無照片、無提供格局圖亦同。</li>
+                <li>一般約、專約服務費低於2%不列入。</li>
+                <li>團看未完成、開發放棄安排團看或其他原因不列入（已成交除外）。</li>
+                <li>租件EC／EB、預售屋RG／RA不列入。</li>
+                <li>疑似同批但尚未確認者，暫不列入。</li>
               </ol>
             </div>
           </div>
           <div class="reward-public-disclaimer">公告辦法，本公司保有決定取消、終止、修改或暫停之權利。</div>
         </div>
       `;
+    }
+
+    function updateRewardCaseMeta(caseId, key, value){
+      const c = allCases().find(row => row.id === caseId);
+      if(!c) return;
+      ensureCaseShape(c);
+      c.rewardMeta[key] = key === 'manuallyExcluded' ? !!value : value;
+      if(key === 'groupViewingStatus' && value !== '已完成') c.rewardMeta.groupViewingDate = '';
+      if(key === 'salesStatus' && value !== '已成交'){ c.rewardMeta.soldDate=''; c.rewardMeta.totalCommission=''; }
+      scheduleAutoSave();
+      renderRewardDashboard();
+    }
+    function setRewardGroupToday(caseId){
+      const now = new Date();
+      updateRewardCaseMeta(caseId,'groupViewingDate',dateToRocText(now));
     }
 
     function renderRewardDashboard(){
@@ -3504,11 +3575,11 @@
       const periodEl = document.getElementById('rewardPeriodText');
       const totalPointsEl = document.getElementById('rewardTotalPointsText');
       if(periodEl) periodEl.textContent = getRewardPeriodLabel(cfg);
-      if(totalPointsEl) totalPointsEl.textContent = formatRewardScore(data.totalPoints);
+      if(totalPointsEl) totalPointsEl.textContent = data.totalPoints > 0 ? formatRewardScore(data.totalPoints) : '0';
       const rankingBody = document.getElementById('rewardRankingTableBody');
       if(rankingBody){
         if(!data.rankings.length){
-          rankingBody.innerHTML = '<tr><td colspan="9"><div class="empty">目前沒有可計分的業務</div></td></tr>';
+          rankingBody.innerHTML = '<tr><td colspan="7"><div class="empty">目前沒有可計算的人員</div></td></tr>';
         } else {
           rankingBody.innerHTML = data.rankings.map(row => {
             const badgeClass = row.rank === 1 ? 'top1' : row.rank === 2 ? 'top2' : row.rank === 3 ? 'top3' : '';
@@ -3518,11 +3589,9 @@
               <td><div class="reward-name-stack"><div>${escapeHtml(row.name)}</div><div class="subline">計分案件 ${escapeHtml(String(row.cases))} 件</div></div></td>
               <td><span class="reward-score">${escapeHtml(formatRewardScore(row.score))}</span></td>
               <td>${escapeHtml(formatRewardCurrency(row.baseReward))}</td>
-              <td>${escapeHtml(formatRewardCurrency(row.achieveReward))}</td>
-              <td>${escapeHtml(formatRewardCurrency(row.rankReward))}</td>
               <td>${escapeHtml(formatRewardCurrency(row.bonusReward))}</td>
               <td>${escapeHtml(formatRewardCurrency(row.totalReward))}</td>
-              <td>${row.qualified ? '<span class="reward-pill-yes">可排名</span>' : '<span class="reward-pill-no">未達門檻</span>'}</td>
+              <td>${row.score > 0 ? '<span class="reward-pill-yes">列入計算</span>' : '<span class="reward-pill-no">尚無件數</span>'}</td>
             </tr>`;
           }).join('');
         }
@@ -3551,18 +3620,21 @@
         if(!filteredRows.length){
           caseBody.innerHTML = '<tr><td colspan="8"><div class="empty">目前沒有符合篩選條件的案件</div></td></tr>';
         } else {
-          caseBody.innerHTML = filteredRows.map(row => `
+          caseBody.innerHTML = filteredRows.map(row => {
+            const meta = row.caseRef?.rewardMeta || {};
+            const id = escapeAttr(row.id);
+            return `
             <tr>
-              <td>${escapeHtml(row.caseName)}</td>
-              <td>${escapeHtml(row.developerText)}</td>
-              <td>${escapeHtml(row.entryDate)}</td>
-              <td>${escapeHtml(row.contractType)}</td>
-              <td>${escapeHtml(row.shelfDate)}</td>
-              <td><span class="reward-score">${escapeHtml(row.scoreLabel)}</span></td>
-              <td class="reward-small">${escapeHtml(row.detailLabel)}</td>
+              <td><b>${escapeHtml(row.caseName)}</b><div class="reward-small">${escapeHtml(row.developerText)}</div></td>
+              <td>${escapeHtml(row.entryDate)}<div class="reward-small">${escapeHtml(row.contractType)}</div></td>
+              <td><select class="field-input" onchange="updateRewardCaseMeta('${id}','groupViewingStatus',this.value)"><option value="">未完成</option>${['已完成','開發放棄安排團看','其他'].map(v=>`<option ${meta.groupViewingStatus===v?'selected':''}>${v}</option>`).join('')}</select>${meta.groupViewingStatus==='已完成'?`<div style="display:flex;gap:4px;margin-top:5px"><input class="field-input" value="${escapeAttr(meta.groupViewingDate||'')}" placeholder="團看日期" onchange="updateRewardCaseMeta('${id}','groupViewingDate',this.value)"><button class="ghost" onclick="setRewardGroupToday('${id}')">今天</button></div>`:''}${meta.groupViewingStatus==='其他'?`<input class="field-input" style="margin-top:5px" value="${escapeAttr(meta.groupViewingReason||'')}" placeholder="輸入原因" onchange="updateRewardCaseMeta('${id}','groupViewingReason',this.value)">`:''}</td>
+              <td><select class="field-input" onchange="updateRewardCaseMeta('${id}','salesStatus',this.value)">${['銷售中','已成交','售出下架','下架'].map(v=>`<option ${meta.salesStatus===v?'selected':''}>${v}</option>`).join('')}</select>${meta.salesStatus==='已成交'?`<input class="field-input" style="margin-top:5px" value="${escapeAttr(meta.soldDate||'')}" placeholder="成交日期" onchange="updateRewardCaseMeta('${id}','soldDate',this.value)"><input class="field-input" style="margin-top:5px" value="${escapeAttr(meta.totalCommission||'')}" placeholder="總佣，例如20萬" onchange="updateRewardCaseMeta('${id}','totalCommission',this.value)"><div class="reward-small">期限：${escapeHtml(row.dealDeadline||'—')}／加碼 ${formatRewardCurrency(row.dealBonus)}</div>`:''}</td>
+              <td><select class="field-input" onchange="updateRewardCaseMeta('${id}','batchDecision',this.value)"><option value="">請查看</option><option ${meta.batchDecision==='同批'?'selected':''}>同批</option><option ${meta.batchDecision==='不同批'?'selected':''}>不同批</option></select></td>
+              <td><span class="reward-score">${escapeHtml(row.scoreLabel)}</span><div class="reward-small">${escapeHtml(row.detailLabel)}</div></td>
               <td class="reward-small">${escapeHtml(row.note)}</td>
+              <td><label><input type="checkbox" ${meta.manuallyExcluded?'checked':''} onchange="updateRewardCaseMeta('${id}','manuallyExcluded',this.checked)"> 刪除不列入</label></td>
             </tr>
-          `).join('');
+          `}).join('');
         }
       }
     }
