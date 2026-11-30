@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>V130_NEW本製作</title>
+  <title>V131_NEW本製作</title>
   <style>
     :root{
       --bg:#dfe8f7; --card:#ffffff; --line:#b9c9e3; --text:#172033; --muted:#55627a;
@@ -519,7 +519,7 @@
   <div class="wrap">
     <section class="card header">
       <div class="title-row" style="justify-content:space-between;">
-        <div style="font-size:26px; font-weight:900; line-height:1.2;">V130 NEW本製作</div>
+        <div style="font-size:26px; font-weight:900; line-height:1.2;">V131 NEW本製作</div>
         <div class="toolbar" style="justify-content:flex-end; gap:12px;">
           <button class="primary" id="newCaseBtn">＋ 新增物件</button>
           <button class="back-cover-home-btn" id="openBackCoverBtn">印封背</button>
@@ -539,7 +539,7 @@
     <details class="card assist-panel">
       <summary>雲端同步設定（設定隱藏）</summary>
       <div class="assist-body">
-        <div class="tiny" style="margin-bottom:10px;">V130：更新115年12月開發月獎勵規則、團看、案件狀態、成交加碼與同批判斷。</div>
+        <div class="tiny" style="margin-bottom:10px;">V131：本機暫存容量不足時不中斷，仍會繼續上傳 Supabase。</div>
         <div class="sync-grid">
           <input id="syncUrlInput" class="field-input" type="text" placeholder="Supabase Project URL">
           <input id="syncKeyInput" class="field-input" type="text" placeholder="Publishable / anon key">
@@ -953,7 +953,7 @@
   </div>
 
   <script>
-    const APP_VERSION = 'V130';
+    const APP_VERSION = 'V131';
     const STORAGE_KEY = 'newbook_v14_sync_cache';
     const SYNC_CONFIG_KEY = 'newbook_v14_sync_config';
     const SYNC_APP_ID = 'newbook_v14'; // 保留原雲端資料表識別，避免換版後讀不到舊資料
@@ -1074,6 +1074,7 @@
     let pendingRemoteRow = null;
     let lastLocalEditAt = 0;
     let currentConfigFocusKey = '';
+    let localCacheWriteFailed = false;
 
 
     function buildDefaultRewardConfig(){
@@ -1621,7 +1622,13 @@
     }
 
     function saveSyncConfig(){
-      localStorage.setItem(SYNC_CONFIG_KEY, JSON.stringify(syncConfig));
+      try {
+        localStorage.setItem(SYNC_CONFIG_KEY, JSON.stringify(syncConfig));
+      } catch(err) {
+        if(!(err?.name === 'QuotaExceededError' || err?.code === 22 || String(err?.message || '').toLowerCase().includes('quota'))) throw err;
+        localCacheWriteFailed = true;
+        console.warn('本機暫存空間已滿，連線設定維持目前頁面使用。');
+      }
     }
 
     function setSyncStatus(kind, text){
@@ -1856,7 +1863,7 @@
           syncCurrentModalInputsToState({ normalizeDates:false });
         }
         state.lastSavedAt = new Date().toISOString();
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        trySaveLocalState();
 
         const payload = {
           app_id: SYNC_APP_ID,
@@ -1871,10 +1878,10 @@
         await publishTeamPublicSnapshot();
         pendingRemoteRow = null;
         setLastSyncTimeText(fmtTime(remoteUpdatedAt));
-        setSyncStatus('ok', '已同步到雲端。');
+        setSyncStatus('ok', localCacheWriteFailed ? '已同步到雲端。本機暫存空間已滿，請以雲端資料為準。' : '已同步到雲端。');
       } catch(err){
         console.error(err);
-        setSyncStatus('warn', '同步寫入失敗，資料仍保留在本機快取。');
+        setSyncStatus('warn', localCacheWriteFailed ? '雲端同步失敗；本機暫存空間也已滿，請先保持此頁開啟並立即匯出JSON。' : '同步寫入失敗，資料仍保留在本機快取。');
       }
     }
 
@@ -2525,7 +2532,7 @@
     }
 
     function setSaveStatus(text, pending=false){
-      const displayText = pending ? text : `本機最後存檔：${formatLocalSaveTime(state?.lastSavedAt || '')}`;
+      const displayText = pending ? text : localCacheWriteFailed ? '本機暫存已滿（雲端同步仍會繼續）' : `本機最後存檔：${formatLocalSaveTime(state?.lastSavedAt || '')}`;
       ['globalSaveStatus','modalSaveStatus'].forEach(id => {
         const el = document.getElementById(id);
         if(!el) return;
@@ -2534,9 +2541,24 @@
       });
     }
 
+    function trySaveLocalState(){
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        localCacheWriteFailed = false;
+        return true;
+      } catch(err) {
+        if(err?.name === 'QuotaExceededError' || err?.code === 22 || String(err?.message || '').toLowerCase().includes('quota')){
+          localCacheWriteFailed = true;
+          console.warn('本機暫存空間已滿，略過本機快取並繼續雲端同步。');
+          return false;
+        }
+        throw err;
+      }
+    }
+
     function saveState(){
       state.lastSavedAt = new Date().toISOString();
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      return trySaveLocalState();
     }
 
     function refreshCloseButtonState(){
