@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>V143_NEW本製作</title>
+  <title>V144_NEW本製作</title>
   <style>
     :root{
       --bg:#dfe8f7; --card:#ffffff; --line:#b9c9e3; --text:#172033; --muted:#55627a;
@@ -523,7 +523,7 @@
   <div class="wrap">
     <section class="card header">
       <div class="title-row" style="justify-content:space-between;">
-        <div style="font-size:26px; font-weight:900; line-height:1.2;">V143 NEW本製作</div>
+        <div style="font-size:26px; font-weight:900; line-height:1.2;">V144 NEW本製作</div>
         <div class="toolbar" style="justify-content:flex-end; gap:12px;">
           <button class="primary" id="newCaseBtn">＋ 新增物件</button>
           <button class="back-cover-home-btn" id="openBackCoverBtn">印封背</button>
@@ -543,7 +543,7 @@
     <details class="card assist-panel">
       <summary>雲端同步設定（設定隱藏）</summary>
       <div class="assist-body">
-        <div class="tiny" style="margin-bottom:10px;">V143：確認刪除的案件會同步刪除，不再於重新整理後被雲端叫回。</div>
+        <div class="tiny" style="margin-bottom:10px;">V144：指定內附文件改為點擊選擇，並修正進案日期的 Tab 跳欄。</div>
         <div class="sync-grid">
           <input id="syncUrlInput" class="field-input" type="text" placeholder="Supabase Project URL">
           <input id="syncKeyInput" class="field-input" type="text" placeholder="Publishable / anon key">
@@ -958,7 +958,7 @@
   </div>
 
   <script>
-    const APP_VERSION = 'V143';
+    const APP_VERSION = 'V144';
     const STORAGE_KEY = 'newbook_v14_sync_cache';
     const LOCAL_DB_NAME = 'newbook_v14_local_db';
     const LOCAL_DB_STORE = 'state';
@@ -4961,7 +4961,7 @@
           const salesBookAutoCompleted = key === 'entryDate' && applySalesBookAutoCompletion(c);
           updateRowState(key);
           renderModalSummary(c);
-          if(salesBookAutoCompleted || key === 'entryDate') renderModalActions(c);
+          if(salesBookAutoCompleted) renderModalActions(c);
           autoSaveNow();
           renderStats(); renderPendingTable(); renderSummaryTable();
         });
@@ -5035,7 +5035,8 @@
           const def = getDef(key);
           const item = c.items[key];
           const curr = item.subitems[sub] || '';
-          if(curr !== ''){
+          const alwaysChoose = ['分區','地籍圖','權狀','切結','授權書'].includes(sub);
+          if(alwaysChoose || curr !== ''){
             openTriDropdown = openTriDropdown?.key === key && openTriDropdown?.sub === sub ? null : { key, sub };
             renderModalActions(c);
             return;
