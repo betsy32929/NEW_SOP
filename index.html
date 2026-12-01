@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>V141_NEW本製作</title>
+  <title>V142_NEW本製作</title>
   <style>
     :root{
       --bg:#dfe8f7; --card:#ffffff; --line:#b9c9e3; --text:#172033; --muted:#55627a;
@@ -215,6 +215,7 @@
     #caseModal .modal-head-actions{display:flex; align-items:center; justify-content:flex-end; gap:8px; flex-wrap:wrap}
     #caseModal .modal-head-status-filter{display:inline-flex; align-items:center; gap:6px; flex-wrap:wrap; padding:4px 6px; border-radius:999px; background:rgba(255,255,255,.58); border:1px solid #bfdbfe}
     #caseModal .modal-head-status-filter .chip-btn{padding:7px 12px; font-weight:900}
+    #caseModal .modal-copy-btn{background:#ecfdf5;color:#047857;border:1px solid #6ee7b7;font-weight:900;white-space:nowrap}
     #caseModal .modal-progress-row{align-items:flex-start}
     #caseModal .modal-progress-stack{display:flex; flex-direction:column; gap:5px; min-width:280px; max-width:360px; flex:0 0 360px}
     #caseModal .modal-progress-panel{min-width:0; max-width:none; width:100%; flex:none; padding:8px 12px}
@@ -522,7 +523,7 @@
   <div class="wrap">
     <section class="card header">
       <div class="title-row" style="justify-content:space-between;">
-        <div style="font-size:26px; font-weight:900; line-height:1.2;">V141 NEW本製作</div>
+        <div style="font-size:26px; font-weight:900; line-height:1.2;">V142 NEW本製作</div>
         <div class="toolbar" style="justify-content:flex-end; gap:12px;">
           <button class="primary" id="newCaseBtn">＋ 新增物件</button>
           <button class="back-cover-home-btn" id="openBackCoverBtn">印封背</button>
@@ -542,7 +543,7 @@
     <details class="card assist-panel">
       <summary>雲端同步設定（設定隱藏）</summary>
       <div class="assist-body">
-        <div class="tiny" style="margin-bottom:10px;">V141：本機資料改用大容量儲存，解決瀏覽器暫存已滿問題。</div>
+        <div class="tiny" style="margin-bottom:10px;">V142：物件編輯新增「複製新增」，保留所有動作內容並清空基本資料。</div>
         <div class="sync-grid">
           <input id="syncUrlInput" class="field-input" type="text" placeholder="Supabase Project URL">
           <input id="syncKeyInput" class="field-input" type="text" placeholder="Publishable / anon key">
@@ -739,6 +740,7 @@
           <div class="top-actions modal-head-actions">
             <button class="modal-top-btn" id="modalScrollTopBtn">頂端</button>
             <button class="modal-reminder-btn" id="modalReminderBtn">提醒</button>
+            <button class="modal-copy-btn" id="modalCopyCaseBtn" title="保留所有動作內容，清空基本資料後新增物件">複製新增</button>
             <div class="chips modal-head-status-filter" id="statusFilterChips" aria-label="狀態篩選"></div>
             <div class="modal-risk-actions" aria-label="封存與刪除">
               <button class="archive-soft" id="modalArchiveBtn" title="封存此案件">封存</button>
@@ -956,7 +958,7 @@
   </div>
 
   <script>
-    const APP_VERSION = 'V141';
+    const APP_VERSION = 'V142';
     const STORAGE_KEY = 'newbook_v14_sync_cache';
     const LOCAL_DB_NAME = 'newbook_v14_local_db';
     const LOCAL_DB_STORE = 'state';
@@ -5851,6 +5853,30 @@
       openModal(newCase.id);
     }
 
+    function duplicateCurrentCase(){
+      const sourceId = activeModalCaseId || currentCaseId;
+      if(!sourceId) return;
+      if(activeModalCaseId) syncCurrentModalInputsToState({ normalizeDates:true });
+      const source = getCaseById(sourceId);
+      if(!source) return;
+      const copied = JSON.parse(JSON.stringify(source));
+      copied.id = 'case_' + Math.random().toString(36).slice(2,10);
+      copied.createdAt = new Date().toISOString();
+      copied.archived = false;
+      copied.archivedAt = '';
+      getCaseFieldDefs(copied)
+        .filter(def => def.group === '基本資料')
+        .forEach(def => { copied.items[def.key] = defaultItem(def); });
+      state.cases.unshift(copied);
+      currentCaseId = copied.id;
+      activeModalCaseId = copied.id;
+      autoSaveNow();
+      renderAll();
+      openModal(copied.id);
+      const firstBasicInput = document.querySelector('#modalActionsBody input, #modalActionsBody select');
+      if(firstBasicInput) setTimeout(() => firstBasicInput.focus(), 0);
+    }
+
     let pendingConfirmAction = null;
 
     function openActionConfirm(title, text, onYes, yesLabel='是，執行'){
@@ -6183,6 +6209,7 @@
       requestAnimationFrame(() => scrollCaseModalToTop({ smooth:true, focusFirst:true }));
     };
     document.getElementById('modalReminderBtn').onclick = showCaseReminder;
+    document.getElementById('modalCopyCaseBtn').onclick = duplicateCurrentCase;
     document.getElementById('closeReminderPanelBtn').onclick = hideCaseReminder;
     document.getElementById('copyReminderBtn').onclick = copyCaseReminderText;
     document.getElementById('closeBackCoverBtn').onclick = hideBackCoverList;
