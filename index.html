@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>V140_NEW本製作</title>
+  <title>V141_NEW本製作</title>
   <style>
     :root{
       --bg:#dfe8f7; --card:#ffffff; --line:#b9c9e3; --text:#172033; --muted:#55627a;
@@ -522,7 +522,7 @@
   <div class="wrap">
     <section class="card header">
       <div class="title-row" style="justify-content:space-between;">
-        <div style="font-size:26px; font-weight:900; line-height:1.2;">V140 NEW本製作</div>
+        <div style="font-size:26px; font-weight:900; line-height:1.2;">V141 NEW本製作</div>
         <div class="toolbar" style="justify-content:flex-end; gap:12px;">
           <button class="primary" id="newCaseBtn">＋ 新增物件</button>
           <button class="back-cover-home-btn" id="openBackCoverBtn">印封背</button>
@@ -542,7 +542,7 @@
     <details class="card assist-panel">
       <summary>雲端同步設定（設定隱藏）</summary>
       <div class="assist-body">
-        <div class="tiny" style="margin-bottom:10px;">V140：加強雲端防覆蓋保護，雲端短暫讀不到時不再用舊資料重建。</div>
+        <div class="tiny" style="margin-bottom:10px;">V141：本機資料改用大容量儲存，解決瀏覽器暫存已滿問題。</div>
         <div class="sync-grid">
           <input id="syncUrlInput" class="field-input" type="text" placeholder="Supabase Project URL">
           <input id="syncKeyInput" class="field-input" type="text" placeholder="Publishable / anon key">
@@ -956,8 +956,11 @@
   </div>
 
   <script>
-    const APP_VERSION = 'V140';
+    const APP_VERSION = 'V141';
     const STORAGE_KEY = 'newbook_v14_sync_cache';
+    const LOCAL_DB_NAME = 'newbook_v14_local_db';
+    const LOCAL_DB_STORE = 'state';
+    const LOCAL_DB_KEY = 'main';
     const SYNC_CONFIG_KEY = 'newbook_v14_sync_config';
     const SYNC_APP_ID = 'newbook_v14'; // 保留原雲端資料表識別，避免換版後讀不到舊資料
     const TEAM_PUBLIC_APP_ID = 'newbook_team_public';
@@ -1804,6 +1807,11 @@
       if(!Array.isArray(incoming.reminderOptions)) incoming.reminderOptions = [...DEFAULT_CASE_REMINDER_OPTIONS];
       if(!incoming.cases || !Array.isArray(incoming.cases)) incoming.cases = [createEmptyCase()];
       state = incoming;
+      saveIndexedDbState(state).catch(err => {
+        console.error('大容量本機備份失敗', err);
+        localCacheWriteFailed = true;
+        setSaveStatus('', false);
+      });
       ensureAssistantsState();
       mergeCustomActions();
       currentCaseId = state.cases[0]?.id || null;
@@ -1924,6 +1932,67 @@
         } catch(err) {}
       }
       return { assistants:defaultAssistants(), customActions:[], fieldSettings:{}, companyArchiveItems:[], reminderOptions:[...DEFAULT_CASE_REMINDER_OPTIONS], lastSavedAt:'', cases:[createEmptyCase()] };
+    }
+
+    function openLocalDb(){
+      return new Promise((resolve,reject) => {
+        const req = indexedDB.open(LOCAL_DB_NAME, 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if(!db.objectStoreNames.contains(LOCAL_DB_STORE)) db.createObjectStore(LOCAL_DB_STORE);
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error || new Error('無法開啟本機大容量儲存'));
+      });
+    }
+
+    async function loadIndexedDbState(){
+      const db = await openLocalDb();
+      try {
+        return await new Promise((resolve,reject) => {
+          const tx = db.transaction(LOCAL_DB_STORE, 'readonly');
+          const req = tx.objectStore(LOCAL_DB_STORE).get(LOCAL_DB_KEY);
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => reject(req.error || new Error('無法讀取本機大容量備份'));
+        });
+      } finally {
+        db.close();
+      }
+    }
+
+    async function saveIndexedDbState(value){
+      const db = await openLocalDb();
+      try {
+        await new Promise((resolve,reject) => {
+          const tx = db.transaction(LOCAL_DB_STORE, 'readwrite');
+          tx.objectStore(LOCAL_DB_STORE).put(value, LOCAL_DB_KEY);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error || new Error('無法寫入本機大容量備份'));
+          tx.onabort = () => reject(tx.error || new Error('本機大容量備份已中止'));
+        });
+        localStorage.removeItem(STORAGE_KEY);
+        localCacheWriteFailed = false;
+        return true;
+      } finally {
+        db.close();
+      }
+    }
+
+    async function bootstrapLocalState(){
+      try {
+        const saved = await loadIndexedDbState();
+        if(saved && Array.isArray(saved.cases) && Array.isArray(saved.assistants)) state = saved;
+        await saveIndexedDbState(state);
+      } catch(err) {
+        console.error('本機大容量儲存初始化失敗', err);
+        localCacheWriteFailed = true;
+      }
+      mergeCustomActions();
+      currentCaseId = state.cases[0]?.id || null;
+      renderAll();
+      setSaveStatus('', false);
+      bindConfigFloatingTools();
+      initSyncUI();
     }
 
     function mergeCustomActions(){
@@ -2549,7 +2618,7 @@
     }
 
     function setSaveStatus(text, pending=false){
-      const displayText = pending ? text : localCacheWriteFailed ? '本機暫存已滿（雲端同步仍會繼續）' : `本機最後存檔：${formatLocalSaveTime(state?.lastSavedAt || '')}`;
+      const displayText = pending ? text : localCacheWriteFailed ? '本機大容量備份失敗（雲端同步仍會繼續）' : `本機大容量備份：${formatLocalSaveTime(state?.lastSavedAt || '')}`;
       ['globalSaveStatus','modalSaveStatus'].forEach(id => {
         const el = document.getElementById(id);
         if(!el) return;
@@ -2559,18 +2628,14 @@
     }
 
     function trySaveLocalState(){
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        localCacheWriteFailed = false;
-        return true;
-      } catch(err) {
-        if(err?.name === 'QuotaExceededError' || err?.code === 22 || String(err?.message || '').toLowerCase().includes('quota')){
+      saveIndexedDbState(state).then(() => {
+        setSaveStatus('', false);
+      }).catch(err => {
+        console.error('大容量本機備份失敗', err);
           localCacheWriteFailed = true;
-          console.warn('本機暫存空間已滿，略過本機快取並繼續雲端同步。');
-          return false;
-        }
-        throw err;
-      }
+        setSaveStatus('', false);
+      });
+      return true;
     }
 
     function saveState(){
@@ -6205,10 +6270,7 @@
       autoSaveNow();
     });
 
-    renderAll();
-    setSaveStatus('', false);
-    bindConfigFloatingTools();
-    initSyncUI();
+    bootstrapLocalState();
   </script>
 </body>
 </html>
