@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>V142_NEW本製作</title>
+  <title>V143_NEW本製作</title>
   <style>
     :root{
       --bg:#dfe8f7; --card:#ffffff; --line:#b9c9e3; --text:#172033; --muted:#55627a;
@@ -523,7 +523,7 @@
   <div class="wrap">
     <section class="card header">
       <div class="title-row" style="justify-content:space-between;">
-        <div style="font-size:26px; font-weight:900; line-height:1.2;">V142 NEW本製作</div>
+        <div style="font-size:26px; font-weight:900; line-height:1.2;">V143 NEW本製作</div>
         <div class="toolbar" style="justify-content:flex-end; gap:12px;">
           <button class="primary" id="newCaseBtn">＋ 新增物件</button>
           <button class="back-cover-home-btn" id="openBackCoverBtn">印封背</button>
@@ -543,7 +543,7 @@
     <details class="card assist-panel">
       <summary>雲端同步設定（設定隱藏）</summary>
       <div class="assist-body">
-        <div class="tiny" style="margin-bottom:10px;">V142：物件編輯新增「複製新增」，保留所有動作內容並清空基本資料。</div>
+        <div class="tiny" style="margin-bottom:10px;">V143：確認刪除的案件會同步刪除，不再於重新整理後被雲端叫回。</div>
         <div class="sync-grid">
           <input id="syncUrlInput" class="field-input" type="text" placeholder="Supabase Project URL">
           <input id="syncKeyInput" class="field-input" type="text" placeholder="Publishable / anon key">
@@ -958,7 +958,7 @@
   </div>
 
   <script>
-    const APP_VERSION = 'V142';
+    const APP_VERSION = 'V143';
     const STORAGE_KEY = 'newbook_v14_sync_cache';
     const LOCAL_DB_NAME = 'newbook_v14_local_db';
     const LOCAL_DB_STORE = 'state';
@@ -1079,6 +1079,7 @@
     let remoteSaveTimer = null;
     let remoteRevision = 0;
     let remoteUpdatedAt = '';
+    const confirmedDeletedCaseIds = new Set();
     let pendingRemoteRow = null;
     let lastLocalEditAt = 0;
     let currentConfigFocusKey = '';
@@ -1886,7 +1887,11 @@
           holdRemoteRow(serverRow, '雲端已有較新的資料，已停止本機覆蓋並保留雲端版本。');
           return;
         }
-        if(localCases.length < serverCases.length || seqMax(localCases) < seqMax(serverCases)){
+        const localCaseIds = new Set(localCases.map(c => c?.id).filter(Boolean));
+        const missingServerCaseIds = serverCases.map(c => c?.id).filter(id => id && !localCaseIds.has(id));
+        const confirmedDeletion = missingServerCaseIds.length > 0
+          && missingServerCaseIds.every(id => confirmedDeletedCaseIds.has(id));
+        if((localCases.length < serverCases.length || seqMax(localCases) < seqMax(serverCases)) && !confirmedDeletion){
           holdRemoteRow(serverRow, '偵測到本機案件比雲端少，已停止覆蓋並保留雲端資料。');
           return;
         }
@@ -1900,6 +1905,7 @@
         if(res.error) throw res.error;
         remoteRevision = Number(res.data?.revision || payload.revision);
         remoteUpdatedAt = res.data?.updated_at || payload.updated_at;
+        missingServerCaseIds.forEach(id => confirmedDeletedCaseIds.delete(id));
         await publishTeamPublicSnapshot();
         pendingRemoteRow = null;
         setLastSyncTimeText(fmtTime(remoteUpdatedAt));
@@ -5909,6 +5915,7 @@
         '確定是否要刪除？',
         `案件：${caseNameOf(c)}\n\n點選「是」會刪除案件。\n點選「否」會取消動作。`,
         () => {
+          confirmedDeletedCaseIds.add(targetId);
           state.cases = state.cases.filter(x => x.id !== targetId);
           currentCaseId = state.cases[0]?.id || null;
           autoSaveNow();
