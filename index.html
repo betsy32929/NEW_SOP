@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>V144_NEW本製作</title>
+  <title>V145_NEW本製作</title>
   <style>
     :root{
       --bg:#dfe8f7; --card:#ffffff; --line:#b9c9e3; --text:#172033; --muted:#55627a;
@@ -523,7 +523,7 @@
   <div class="wrap">
     <section class="card header">
       <div class="title-row" style="justify-content:space-between;">
-        <div style="font-size:26px; font-weight:900; line-height:1.2;">V144 NEW本製作</div>
+        <div style="font-size:26px; font-weight:900; line-height:1.2;">V145 NEW本製作</div>
         <div class="toolbar" style="justify-content:flex-end; gap:12px;">
           <button class="primary" id="newCaseBtn">＋ 新增物件</button>
           <button class="back-cover-home-btn" id="openBackCoverBtn">印封背</button>
@@ -543,7 +543,7 @@
     <details class="card assist-panel">
       <summary>雲端同步設定（設定隱藏）</summary>
       <div class="assist-body">
-        <div class="tiny" style="margin-bottom:10px;">V144：指定內附文件改為點擊選擇，並修正進案日期的 Tab 跳欄。</div>
+        <div class="tiny" style="margin-bottom:10px;">V145：銷售本PDF複製文字保留地址中的完整地號。</div>
         <div class="sync-grid">
           <input id="syncUrlInput" class="field-input" type="text" placeholder="Supabase Project URL">
           <input id="syncKeyInput" class="field-input" type="text" placeholder="Publishable / anon key">
@@ -958,7 +958,7 @@
   </div>
 
   <script>
-    const APP_VERSION = 'V144';
+    const APP_VERSION = 'V145';
     const STORAGE_KEY = 'newbook_v14_sync_cache';
     const LOCAL_DB_NAME = 'newbook_v14_local_db';
     const LOCAL_DB_STORE = 'state';
@@ -4501,7 +4501,12 @@
 
     function salesBookPdfCopyText(c){
       const raw = String(caseNameOf(c) || '').trim();
-      const parts = raw.split(/\s*[-－—]\s*/).map(part => part.trim()).filter(Boolean);
+      const numberHyphenToken = '\uE000';
+      const protectedRaw = raw.replace(/(\d)-(?=\d)/g, `$1${numberHyphenToken}`);
+      const parts = protectedRaw
+        .split(/\s*[-－—]\s*/)
+        .map(part => part.replaceAll(numberHyphenToken, '-').trim())
+        .filter(Boolean);
       const district = parts[0] || '';
       const address = parts.length >= 3 ? parts[parts.length - 2] : (parts[1] || '');
       const developer = String(fieldText(c,'developer') || (parts.length >= 2 ? parts[parts.length - 1] : '')).trim();
