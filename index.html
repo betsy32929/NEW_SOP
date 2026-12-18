@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>V150_NEW本製作</title>
+  <title>V151_NEW本製作</title>
   <style>
     :root{
       --bg:#dfe8f7; --card:#ffffff; --line:#b9c9e3; --text:#172033; --muted:#55627a;
@@ -526,7 +526,7 @@
   <div class="wrap">
     <section class="card header">
       <div class="title-row" style="justify-content:space-between;">
-        <div style="font-size:26px; font-weight:900; line-height:1.2;">V150 NEW本製作</div>
+        <div style="font-size:26px; font-weight:900; line-height:1.2;">V151 NEW本製作</div>
         <div class="toolbar" style="justify-content:flex-end; gap:12px;">
           <button class="primary" id="newCaseBtn">＋ 新增物件</button>
           <button class="back-cover-home-btn" id="openBackCoverBtn">印封背</button>
@@ -546,7 +546,7 @@
     <details class="card assist-panel">
       <summary>雲端同步設定（設定隱藏）</summary>
       <div class="assist-body">
-        <div class="tiny" style="margin-bottom:10px;">V150：謄本記事框自動延伸至按鈕欄前方。</div>
+        <div class="tiny" style="margin-bottom:10px;">V151：ED房管後方自動顯示可點選複製的契變編號。</div>
         <div class="sync-grid">
           <input id="syncUrlInput" class="field-input" type="text" placeholder="Supabase Project URL">
           <input id="syncKeyInput" class="field-input" type="text" placeholder="Publishable / anon key">
@@ -961,7 +961,7 @@
   </div>
 
   <script>
-    const APP_VERSION = 'V150';
+    const APP_VERSION = 'V151';
     const STORAGE_KEY = 'newbook_v14_sync_cache';
     const LOCAL_DB_NAME = 'newbook_v14_local_db';
     const LOCAL_DB_STORE = 'state';
@@ -4495,6 +4495,7 @@
     function getPaperContractRef(def,c){
       if(def.key === 'paperMainContract' || def.key === 'contractNaming') return fieldText(c,'mainContractNo');
       if(def.key === 'paperChangeContract' || def.key === 'changeContractNaming') return changeContractDisplay(c);
+      if(def.key === 'edManage') return hasActualChangeContractNo(c) ? String(c?.items?.changeContractNo?.value || '').trim() : '';
       return '';
     }
 
@@ -4519,8 +4520,8 @@
 
     function renderActionLabel(def,c){
       const ref = getPaperContractRef(def,c);
-      const refHtml = ['paperMainContract','paperChangeContract','contractNaming','changeContractNaming'].includes(def.key)
-        ? `<span class="contract-ref" role="button" tabindex="0" title="點一下複製" data-contract-ref="${escapeAttr(def.key)}">${escapeHtml(ref || contractRefFallback(def))}</span>`
+      const refHtml = ['paperMainContract','paperChangeContract','contractNaming','changeContractNaming','edManage'].includes(def.key)
+        ? `<span class="contract-ref" role="button" tabindex="0" title="點一下複製" data-contract-ref="${escapeAttr(def.key)}" ${def.key === 'edManage' && !ref ? 'style="display:none"' : ''}>${escapeHtml(ref || contractRefFallback(def))}</span>`
         : '';
       const noteHtml = def.key === 'scanPropertyBook' ? '<span class="action-label-note">－存公司物件存檔</span>' : '';
       const labelHtml = def.key === 'salesBookProduction'
@@ -4537,7 +4538,9 @@
     function updateContractRefBadges(c){
       document.querySelectorAll('[data-contract-ref]').forEach(el => {
         const def = { key:el.dataset.contractRef };
-        el.textContent = getPaperContractRef(def,c) || contractRefFallback(def);
+        const ref = getPaperContractRef(def,c);
+        el.textContent = ref || contractRefFallback(def);
+        if(def.key === 'edManage') el.style.display = ref ? '' : 'none';
       });
     }
 
@@ -5205,6 +5208,7 @@
         const copyRef = async () => {
           const def = { key:el.dataset.contractRef };
           const text = getPaperContractRef(def,c) || contractRefFallback(def);
+          if(def.key === 'edManage' && !getPaperContractRef(def,c)) return;
           const copied = await copyShortText(text);
           if(!copied) return;
           el.textContent = '已複製';
