@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>V145_NEW本製作</title>
+  <title>V146_NEW本製作</title>
   <style>
     :root{
       --bg:#dfe8f7; --card:#ffffff; --line:#b9c9e3; --text:#172033; --muted:#55627a;
@@ -197,6 +197,7 @@
     .modal-main-contract-copy{display:inline; padding:0 3px; border:0; background:transparent; color:#1d4ed8; font:inherit; font-weight:900; box-shadow:none}
     .action-copy-label{display:inline; padding:0; border:0; background:transparent; color:inherit; font:inherit; text-align:left; box-shadow:none; cursor:pointer}
     .action-copy-label:hover,.action-copy-label:focus-visible{color:#1d4ed8; text-decoration:underline; outline:none}
+    .transcript-note-input{color:#1d4ed8;font-weight:700;background:#fff}
     .modal-body{padding:16px 18px 18px; display:grid; gap:16px; background:linear-gradient(180deg,rgba(221,235,255,.62) 0,rgba(255,255,255,.94) 26%,#ffffff 100%)}
     .top-summary{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px}
     .summary-mini{border:1px solid var(--line); border-radius:16px; padding:12px; background:linear-gradient(180deg,#ffffff 0,#f4f8ff 100%)}
@@ -523,7 +524,7 @@
   <div class="wrap">
     <section class="card header">
       <div class="title-row" style="justify-content:space-between;">
-        <div style="font-size:26px; font-weight:900; line-height:1.2;">V145 NEW本製作</div>
+        <div style="font-size:26px; font-weight:900; line-height:1.2;">V146 NEW本製作</div>
         <div class="toolbar" style="justify-content:flex-end; gap:12px;">
           <button class="primary" id="newCaseBtn">＋ 新增物件</button>
           <button class="back-cover-home-btn" id="openBackCoverBtn">印封背</button>
@@ -543,7 +544,7 @@
     <details class="card assist-panel">
       <summary>雲端同步設定（設定隱藏）</summary>
       <div class="assist-body">
-        <div class="tiny" style="margin-bottom:10px;">V145：銷售本PDF複製文字保留地址中的完整地號。</div>
+        <div class="tiny" style="margin-bottom:10px;">V146：建物謄本、土地謄本新增藍字記事輸入框。</div>
         <div class="sync-grid">
           <input id="syncUrlInput" class="field-input" type="text" placeholder="Supabase Project URL">
           <input id="syncKeyInput" class="field-input" type="text" placeholder="Publishable / anon key">
@@ -958,7 +959,7 @@
   </div>
 
   <script>
-    const APP_VERSION = 'V145';
+    const APP_VERSION = 'V146';
     const STORAGE_KEY = 'newbook_v14_sync_cache';
     const LOCAL_DB_NAME = 'newbook_v14_local_db';
     const LOCAL_DB_STORE = 'state';
@@ -1041,7 +1042,7 @@
       {group:'物件照片',key:'brightness',label:'亮度',type:'assistantOrOption',specialOptions:['舊有']}, makeNewFieldDef('naming1234',{group:'物件照片',type:'assistantOrOption',specialOptions:['舊有']}), makeNewFieldDef('photoAnimation',{group:'物件照片',label:'PPT動畫',type:'assistantOrOption',specialOptions:['舊有']}), makeNewFieldDef('watermark',{group:'物件照片',type:'assistantOrOption',specialOptions:['舊有']}),
       makeNewFieldDef('aiFloorplan',{group:'格局圖'}), makeNewFieldDef('convertImages',{group:'格局圖'}),
       makeNewFieldDef('cadastralMap',{group:'謄本'}), makeNewFieldDef('buildingResult',{group:'謄本'}),
-      makeNewFieldDef('buildingTranscript',{group:'謄本'}), makeNewFieldDef('landTranscript',{group:'謄本'}),
+      makeNewFieldDef('buildingTranscript',{group:'謄本',inlineNote:true}), makeNewFieldDef('landTranscript',{group:'謄本',inlineNote:true}),
 
       makeNewFieldDef('contractContent',{group:'房管'}), makeNewFieldDef('clientAdd',{group:'房管'}), makeNewFieldDef('ckBuilding',{group:'房管',type:'assistantOrOption',specialOptions:['土地']}),
       makeNewFieldDef('ckLand',{group:'房管'}), makeNewFieldDef('buildingUse',{group:'房管',type:'assistantOrOption',specialOptions:['土地']}), makeNewFieldDef('keyPropertyData',{group:'房管'}),
@@ -4613,7 +4614,10 @@
       }
       if(def.type === 'assistantOrOption') {
         if(def.key === 'websiteInternal') return `<span class="blank-cell">　</span>`;
-        return `<div class="chips">${
+        const inlineNote = def.inlineNote
+          ? `<input class="field-input modal-optional-note transcript-note-input" data-key="${def.key}" type="text" value="${escapeAttr(item.extra?.note || '')}" placeholder="輸入記事">`
+          : '';
+        return `<div class="chips">${inlineNote}${
           def.optionSpacer ? `<span class="chip-btn" aria-hidden="true" style="visibility:hidden;pointer-events:none;">${escapeHtml(def.optionSpacer)}</span>` : ''
         }${
           (def.specialOptions || []).filter(opt => !(
