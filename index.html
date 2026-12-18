@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>V152_NEW本製作</title>
+  <title>V153_NEW本製作</title>
   <style>
     :root{
       --bg:#dfe8f7; --card:#ffffff; --line:#b9c9e3; --text:#172033; --muted:#55627a;
@@ -115,6 +115,7 @@
     .empty{text-align:center; color:var(--muted); padding:18px; border:1px dashed var(--line); border-radius:16px; background:#fff}
     .blank-cell{color:#cbd5e1; font-size:12px}
     .inline-checklist{display:flex; flex-wrap:wrap; gap:6px 6px; align-items:center}
+    .company-archive-two-rows{display:grid;grid-template-columns:repeat(9,max-content);grid-template-rows:repeat(2,auto);grid-auto-flow:row;gap:6px;align-items:center;justify-content:start;overflow-x:auto;padding-bottom:2px}
     .archive-merged-cell{background:linear-gradient(180deg,#ffffff 0,#f7faff 100%)}
     .archive-merged-cell .inline-checklist{justify-content:flex-start}
     .tri-btn{padding:5px 9px; border-radius:999px; border:1px solid var(--line); background:#fff; font-size:12px; text-align:left}
@@ -526,7 +527,7 @@
   <div class="wrap">
     <section class="card header">
       <div class="title-row" style="justify-content:space-between;">
-        <div style="font-size:26px; font-weight:900; line-height:1.2;">V152 NEW本製作</div>
+        <div style="font-size:26px; font-weight:900; line-height:1.2;">V153 NEW本製作</div>
         <div class="toolbar" style="justify-content:flex-end; gap:12px;">
           <button class="primary" id="newCaseBtn">＋ 新增物件</button>
           <button class="back-cover-home-btn" id="openBackCoverBtn">印封背</button>
@@ -546,7 +547,7 @@
     <details class="card assist-panel">
       <summary>雲端同步設定（設定隱藏）</summary>
       <div class="assist-body">
-        <div class="tiny" style="margin-bottom:10px;">V152：ED上傳的業務上傳按鈕移至麗卉前方。</div>
+        <div class="tiny" style="margin-bottom:10px;">V153：內附文件按鈕固定排列為2行。</div>
         <div class="sync-grid">
           <input id="syncUrlInput" class="field-input" type="text" placeholder="Supabase Project URL">
           <input id="syncKeyInput" class="field-input" type="text" placeholder="Publishable / anon key">
@@ -961,7 +962,7 @@
   </div>
 
   <script>
-    const APP_VERSION = 'V152';
+    const APP_VERSION = 'V153';
     const STORAGE_KEY = 'newbook_v14_sync_cache';
     const LOCAL_DB_NAME = 'newbook_v14_local_db';
     const LOCAL_DB_STORE = 'state';
@@ -4639,7 +4640,7 @@
         return `<span class="tiny">輸入後請完成「${escapeHtml(def.requiredOption)}」</span>`;
       }
       if(def.type === 'triChecklist') {
-        return `<div class="inline-checklist">${
+        return `<div class="inline-checklist ${def.key === 'companyArchive' ? 'company-archive-two-rows' : ''}">${
           (def.subitems || []).map(name => {
             const st = item.subitems?.[name] || '';
             const cls = (st === 'V' || st === '正本' || st === '影本') ? 'v' : (st === 'X' || st === '無需' || st === '不用') ? 'no-need' : st === '缺' ? 'missing' : st === 'V第一類' ? 'first-category' : st === '大樓' ? 'high-rise' : '';
