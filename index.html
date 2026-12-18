@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>V148_NEW本製作</title>
+  <title>V149_NEW本製作</title>
   <style>
     :root{
       --bg:#dfe8f7; --card:#ffffff; --line:#b9c9e3; --text:#172033; --muted:#55627a;
@@ -199,7 +199,7 @@
     .action-copy-label:hover,.action-copy-label:focus-visible{color:#1d4ed8; text-decoration:underline; outline:none}
     .action-label-with-note{display:flex;align-items:center;gap:7px;min-width:0}
     .action-label-with-note>strong{white-space:nowrap;flex:0 0 auto}
-    .transcript-note-input{width:132px;min-width:90px;min-height:42px;padding:7px 9px;color:#1d4ed8;font-size:16px;font-weight:700;line-height:1.35;background:#fff;resize:vertical;overflow-wrap:anywhere}
+    .transcript-note-input{width:132px;min-width:90px;height:36px;min-height:36px;padding:4px 8px;color:#1d4ed8;font-size:12px;font-weight:700;line-height:1.25;background:#fff;resize:none;overflow-x:hidden;overflow-y:auto;overflow-wrap:anywhere}
     .modal-body{padding:16px 18px 18px; display:grid; gap:16px; background:linear-gradient(180deg,rgba(221,235,255,.62) 0,rgba(255,255,255,.94) 26%,#ffffff 100%)}
     .top-summary{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px}
     .summary-mini{border:1px solid var(--line); border-radius:16px; padding:12px; background:linear-gradient(180deg,#ffffff 0,#f4f8ff 100%)}
@@ -526,7 +526,7 @@
   <div class="wrap">
     <section class="card header">
       <div class="title-row" style="justify-content:space-between;">
-        <div style="font-size:26px; font-weight:900; line-height:1.2;">V148 NEW本製作</div>
+        <div style="font-size:26px; font-weight:900; line-height:1.2;">V149 NEW本製作</div>
         <div class="toolbar" style="justify-content:flex-end; gap:12px;">
           <button class="primary" id="newCaseBtn">＋ 新增物件</button>
           <button class="back-cover-home-btn" id="openBackCoverBtn">印封背</button>
@@ -546,7 +546,7 @@
     <details class="card assist-panel">
       <summary>雲端同步設定（設定隱藏）</summary>
       <div class="assist-body">
-        <div class="tiny" style="margin-bottom:10px;">V148：謄本名稱固定單行，記事框縮小並支援文字換行。</div>
+        <div class="tiny" style="margin-bottom:10px;">V149：謄本列恢復標準高度，記事框固定大小並將文字縮為約9pt。</div>
         <div class="sync-grid">
           <input id="syncUrlInput" class="field-input" type="text" placeholder="Supabase Project URL">
           <input id="syncKeyInput" class="field-input" type="text" placeholder="Publishable / anon key">
@@ -961,7 +961,7 @@
   </div>
 
   <script>
-    const APP_VERSION = 'V148';
+    const APP_VERSION = 'V149';
     const STORAGE_KEY = 'newbook_v14_sync_cache';
     const LOCAL_DB_NAME = 'newbook_v14_local_db';
     const LOCAL_DB_STORE = 'state';
