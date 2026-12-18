@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>V154_NEW本製作</title>
+  <title>V155_NEW本製作</title>
   <style>
     :root{
       --bg:#dfe8f7; --card:#ffffff; --line:#b9c9e3; --text:#172033; --muted:#55627a;
@@ -123,6 +123,8 @@
     .company-archive-two-rows .tri-btn.high-rise .s{min-width:27px;font-size:9px}
     .archive-merged-cell{background:linear-gradient(180deg,#ffffff 0,#f7faff 100%)}
     .archive-merged-cell .inline-checklist{justify-content:flex-start}
+    .company-archive-row{display:grid;grid-template-columns:180px minmax(0,1fr);align-items:center;gap:10px;width:100%;min-width:0}
+    .company-archive-label{font-weight:800;white-space:nowrap}
     .tri-btn{padding:5px 9px; border-radius:999px; border:1px solid var(--line); background:#fff; font-size:12px; text-align:left}
     .tri-btn .s{display:inline-flex; min-width:18px; justify-content:center; margin-right:4px; font-weight:800}
     .tri-btn.v{background:var(--green-soft); border-color:#bbf7d0}
@@ -532,7 +534,7 @@
   <div class="wrap">
     <section class="card header">
       <div class="title-row" style="justify-content:space-between;">
-        <div style="font-size:26px; font-weight:900; line-height:1.2;">V154 NEW本製作</div>
+        <div style="font-size:26px; font-weight:900; line-height:1.2;">V155 NEW本製作</div>
         <div class="toolbar" style="justify-content:flex-end; gap:12px;">
           <button class="primary" id="newCaseBtn">＋ 新增物件</button>
           <button class="back-cover-home-btn" id="openBackCoverBtn">印封背</button>
@@ -552,7 +554,7 @@
     <details class="card assist-panel">
       <summary>雲端同步設定（設定隱藏）</summary>
       <div class="assist-body">
-        <div class="tiny" style="margin-bottom:10px;">V154：內附文件維持2行且不再撐開其他欄位。</div>
+        <div class="tiny" style="margin-bottom:10px;">V155：內附文件按鈕移入前三欄範圍，避免與狀態重疊。</div>
         <div class="sync-grid">
           <input id="syncUrlInput" class="field-input" type="text" placeholder="Supabase Project URL">
           <input id="syncKeyInput" class="field-input" type="text" placeholder="Publishable / anon key">
@@ -967,7 +969,7 @@
   </div>
 
   <script>
-    const APP_VERSION = 'V154';
+    const APP_VERSION = 'V155';
     const STORAGE_KEY = 'newbook_v14_sync_cache';
     const LOCAL_DB_NAME = 'newbook_v14_local_db';
     const LOCAL_DB_STORE = 'state';
@@ -4792,9 +4794,11 @@
         tr.dataset.key = def.key;
         if(def.key === 'companyArchive'){
           tr.innerHTML = `
-            <td>${renderActionLabel(def,c)}</td>
-            <td colspan="2" class="archive-merged-cell">
-              ${renderInputCell(def, item, c)}
+            <td colspan="3" class="archive-merged-cell">
+              <div class="company-archive-row">
+                <div class="company-archive-label">${renderActionLabel(def,c)}</div>
+                ${renderInputCell(def, item, c)}
+              </div>
             </td>
             <td class="status-cell"><button type="button" class="status-btn s${s} modal-status-btn" data-key="${def.key}">${STATUS_TEXT[s]}</button></td>
             <td class="time-cell tiny">${escapeHtml(fmtTime(item.updatedAt))}</td>
