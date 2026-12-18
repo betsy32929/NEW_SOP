@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>V147_NEW本製作</title>
+  <title>V148_NEW本製作</title>
   <style>
     :root{
       --bg:#dfe8f7; --card:#ffffff; --line:#b9c9e3; --text:#172033; --muted:#55627a;
@@ -197,8 +197,9 @@
     .modal-main-contract-copy{display:inline; padding:0 3px; border:0; background:transparent; color:#1d4ed8; font:inherit; font-weight:900; box-shadow:none}
     .action-copy-label{display:inline; padding:0; border:0; background:transparent; color:inherit; font:inherit; text-align:left; box-shadow:none; cursor:pointer}
     .action-copy-label:hover,.action-copy-label:focus-visible{color:#1d4ed8; text-decoration:underline; outline:none}
-    .action-label-with-note{display:flex;align-items:center;gap:8px;min-width:0}
-    .transcript-note-input{width:150px;min-width:100px;color:#1d4ed8;font-weight:700;background:#fff}
+    .action-label-with-note{display:flex;align-items:center;gap:7px;min-width:0}
+    .action-label-with-note>strong{white-space:nowrap;flex:0 0 auto}
+    .transcript-note-input{width:132px;min-width:90px;min-height:42px;padding:7px 9px;color:#1d4ed8;font-size:16px;font-weight:700;line-height:1.35;background:#fff;resize:vertical;overflow-wrap:anywhere}
     .modal-body{padding:16px 18px 18px; display:grid; gap:16px; background:linear-gradient(180deg,rgba(221,235,255,.62) 0,rgba(255,255,255,.94) 26%,#ffffff 100%)}
     .top-summary{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px}
     .summary-mini{border:1px solid var(--line); border-radius:16px; padding:12px; background:linear-gradient(180deg,#ffffff 0,#f4f8ff 100%)}
@@ -525,7 +526,7 @@
   <div class="wrap">
     <section class="card header">
       <div class="title-row" style="justify-content:space-between;">
-        <div style="font-size:26px; font-weight:900; line-height:1.2;">V147 NEW本製作</div>
+        <div style="font-size:26px; font-weight:900; line-height:1.2;">V148 NEW本製作</div>
         <div class="toolbar" style="justify-content:flex-end; gap:12px;">
           <button class="primary" id="newCaseBtn">＋ 新增物件</button>
           <button class="back-cover-home-btn" id="openBackCoverBtn">印封背</button>
@@ -545,7 +546,7 @@
     <details class="card assist-panel">
       <summary>雲端同步設定（設定隱藏）</summary>
       <div class="assist-body">
-        <div class="tiny" style="margin-bottom:10px;">V147：謄本記事框移至建物謄本、土地謄本文字後方。</div>
+        <div class="tiny" style="margin-bottom:10px;">V148：謄本名稱固定單行，記事框縮小並支援文字換行。</div>
         <div class="sync-grid">
           <input id="syncUrlInput" class="field-input" type="text" placeholder="Supabase Project URL">
           <input id="syncKeyInput" class="field-input" type="text" placeholder="Publishable / anon key">
@@ -960,7 +961,7 @@
   </div>
 
   <script>
-    const APP_VERSION = 'V147';
+    const APP_VERSION = 'V148';
     const STORAGE_KEY = 'newbook_v14_sync_cache';
     const LOCAL_DB_NAME = 'newbook_v14_local_db';
     const LOCAL_DB_STORE = 'state';
@@ -4527,7 +4528,7 @@
         : `<strong>${escapeHtml(def.label)}</strong>`;
       const durationHtml = def.key === 'entrustEnd' ? `<span id="entrustDurationText" class="entrust-duration-label">${escapeHtml(getEntrustDurationText(c))}</span>` : '';
       const inlineNoteHtml = def.inlineNote
-        ? `<input class="field-input modal-optional-note transcript-note-input" data-key="${def.key}" type="text" value="${escapeAttr(c.items?.[def.key]?.extra?.note || '')}" placeholder="輸入記事">`
+        ? `<textarea class="field-input modal-optional-note transcript-note-input" data-key="${def.key}" rows="2" placeholder="輸入記事">${escapeHtml(c.items?.[def.key]?.extra?.note || '')}</textarea>`
         : '';
       const content = `${labelHtml}${durationHtml}${noteHtml}${refHtml}${inlineNoteHtml}`;
       return def.inlineNote ? `<div class="action-label-with-note">${content}</div>` : content;
