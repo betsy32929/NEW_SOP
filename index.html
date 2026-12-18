@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>V158_NEW本製作</title>
+  <title>V159_NEW本製作</title>
   <style>
     :root{
       --bg:#dfe8f7; --card:#ffffff; --line:#b9c9e3; --text:#172033; --muted:#55627a;
@@ -115,7 +115,7 @@
     .empty{text-align:center; color:var(--muted); padding:18px; border:1px dashed var(--line); border-radius:16px; background:#fff}
     .blank-cell{color:#cbd5e1; font-size:12px}
     .inline-checklist{display:flex; flex-wrap:wrap; gap:6px 6px; align-items:center}
-    .company-archive-two-rows{display:grid;grid-template-columns:repeat(9,max-content);grid-template-rows:repeat(2,auto);grid-auto-flow:row;gap:5px 0;align-items:center;justify-content:start;width:100%;max-width:100%;min-width:0;contain:inline-size;overflow:visible}
+    .company-archive-two-rows{display:flex;flex-wrap:wrap;gap:.05cm;align-items:center;justify-content:flex-start;width:100%;max-width:100%;min-width:0;overflow:visible}
     .archive-merged-cell{background:linear-gradient(180deg,#ffffff 0,#f7faff 100%)}
     .archive-merged-cell .inline-checklist{justify-content:flex-start}
     .company-archive-row{display:grid;grid-template-columns:100px minmax(0,1fr);align-items:center;gap:0;width:100%;min-width:0}
@@ -529,7 +529,7 @@
   <div class="wrap">
     <section class="card header">
       <div class="title-row" style="justify-content:space-between;">
-        <div style="font-size:26px; font-weight:900; line-height:1.2;">V158 NEW本製作</div>
+        <div style="font-size:26px; font-weight:900; line-height:1.2;">V159 NEW本製作</div>
         <div class="toolbar" style="justify-content:flex-end; gap:12px;">
           <button class="primary" id="newCaseBtn">＋ 新增物件</button>
           <button class="back-cover-home-btn" id="openBackCoverBtn">印封背</button>
@@ -549,7 +549,7 @@
     <details class="card assist-panel">
       <summary>雲端同步設定（設定隱藏）</summary>
       <div class="assist-body">
-        <div class="tiny" style="margin-bottom:10px;">V158：ED房管與ED上傳的無按鈕上下對齊。</div>
+        <div class="tiny" style="margin-bottom:10px;">V159：內附文件按鈕縮小間距並改為自然排列。</div>
         <div class="sync-grid">
           <input id="syncUrlInput" class="field-input" type="text" placeholder="Supabase Project URL">
           <input id="syncKeyInput" class="field-input" type="text" placeholder="Publishable / anon key">
@@ -964,7 +964,7 @@
   </div>
 
   <script>
-    const APP_VERSION = 'V158';
+    const APP_VERSION = 'V159';
     const STORAGE_KEY = 'newbook_v14_sync_cache';
     const LOCAL_DB_NAME = 'newbook_v14_local_db';
     const LOCAL_DB_STORE = 'state';
